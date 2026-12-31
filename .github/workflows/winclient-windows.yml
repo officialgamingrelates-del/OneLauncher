@@ -1,0 +1,74 @@
+name: WinClient Windows Build
+
+on:
+  push:
+    branches: [winclient-rebrand]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: winclient-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Check out WinClient
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Set up Rust
+        uses: ./.github/actions/setup-rust
+        with:
+          save-cache: true
+          restore-cache: true
+
+      - name: Stage app-local Microsoft runtime
+        shell: bash
+        run: python distribution/windows/bundle-crt.py --arch x64
+
+      - name: Verify staged runtime
+        shell: pwsh
+        run: |
+          $dlls = @(Get-ChildItem 'target/crt/*.dll')
+          if ($dlls.Count -eq 0) { Write-Error 'No Microsoft runtime DLLs were staged'; exit 1 }
+          foreach ($dll in $dlls) {
+            $sig = Get-AuthenticodeSignature $dll.FullName
+            if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation') {
+              Write-Error "$($dll.Name) is not validly signed by Microsoft"
+              exit 1
+            }
+          }
+
+      - name: Build WinClient
+        run: cargo build --release --bin oneclient_app
+
+      - name: Install cargo-packager
+        uses: ./.github/actions/install-cargo-tool
+        with:
+          tool: cargo-packager
+          version: 0.11.8
+
+      - name: Create Windows installer
+        shell: bash
+        env:
+          CI: 'true'
+        run: cargo packager --release --formats nsis --verbose
+
+      - name: Upload WinClient installer
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: WinClient-Windows-x64-Installer
+          path: target/release/*-setup.exe
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload standalone executable
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: WinClient-Windows-x64-Portable
+          path: target/release/oneclient_app.exe
+          if-no-files-found: error
+          retention-days: 14
