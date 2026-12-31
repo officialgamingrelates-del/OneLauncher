@@ -1,21 +1,21 @@
 {
-  "name": "Polyfrost Light",
+  "name": "Win Light",
   "colors": {
     "light": true,
-    "page": "#D0D7F3",
-    "page_elevated": "#C8CFEB",
-    "card": "#E2E6F8",
-    "component": "#E8EBF9",
-    "border": "#1B22361A",
-    "text": "#1B2236",
-    "text_secondary": "#3D4560",
-    "accent": "#405DFF",
-    "danger": "#971A1E",
-    "success": "#005932",
-    "warning": "#6C4500",
-    "info": "#005375",
-    "border_control": "#1B22368C",
+    "page": "#F2F2F4",
+    "page_elevated": "#FFFFFF",
+    "card": "#FFFFFF",
+    "component": "#E8E8EC",
+    "border": "#1818201A",
+    "text": "#18181D",
+    "text_secondary": "#5E5E68",
+    "accent": "#C62835",
+    "danger": "#B4232C",
+    "success": "#087A4B",
+    "warning": "#8A5B00",
+    "info": "#155B91",
+    "border_control": "#18182066",
     "on_accent": "#FFFFFF",
-    "focus_ring": "#405DFF"
+    "focus_ring": "#E53945"
   }
 }

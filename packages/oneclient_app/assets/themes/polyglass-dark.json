@@ -1,17 +1,17 @@
 {
-  "name": "PolyGlass Dark",
+  "name": "Win Glass Dark",
   "liquid_glass": true,
   "radius_scale": 1.3,
   "colors": {
     "light": false,
-    "page": "#181A1F",
-    "page_elevated": "#22252C",
-    "card": "#16181D8C",
-    "component": "#30333B",
+    "page": "#0B0B0F",
+    "page_elevated": "#17171D",
+    "card": "#17171DCC",
+    "component": "#292930",
     "border": "#FFFFFF25",
-    "text": "#F6F6F8",
-    "text_secondary": "#C4C5CD",
-    "accent": "#405CFA",
+    "text": "#F7F7F9",
+    "text_secondary": "#B8B8C2",
+    "accent": "#E53945",
     "on_accent": "#FFFFFF"
   }
 }
